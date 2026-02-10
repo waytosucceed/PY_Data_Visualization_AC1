@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Data Visualization</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+        
+        <p>
+            In the last two classes, we learned how to load, explore, filter, and analyze data using the Pandas library. But sometimes numbers alone don't tell the full story. Imagine trying to understand which subject is most popular among students by reading through hundreds of rows of data. Exhausting, right?
+<br>That's where <b>data visualization</b> comes in! 
+<br>Visualizations transform data into pictures — charts, graphs, and plots — that make patterns and insights stand out immediately.
+<br>The most widely used Python library for creating visualizations is <b style="color: blueviolet;">Matplotlib</b>.
+<br><b style="color: blueviolet;">Matplotlib</b> is Python's most popular library for creating visualizations. It's like having a digital art studio for your data!
+<br>With matplotlib, we can create:
+        </p>
+        <ul>
+            <li>Bar charts</li>
+<li>Line graphs</li>
+<li>Pie charts</li>
+<li>Scatter plots</li>
+<li>And much more!</li>
+
+        </ul>
+    <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Exploring the Basics of Matplotlib</u></h2>
+       <p>
+        Now that we understand what Matplotlib is, let’s see it in action!
+<br>We’ll start by importing two important libraries:
+
+       </p>
+       <ul>
+        <li><b>pandas:</b> For handling and analyzing our dataset. We’ll import it and give it a short nickname <b>pd</b> (so we can type less).</li>
+<li><b>matplotlib.pyplot:</b> A module from the Matplotlib library used for plotting charts. We’ll import it and give it the nickname <b>plt</b>.</li>
+<img width="35%" src="./images/Image_1.png" alt="">
+       </ul>
+       <br><p>
+        <b style="color: rgb(43, 177, 132);font-size: 1.5rem;">Upload the CSV file to Google Colab</b>
+<br><br><b>Step 1:</b> Click the folder icon on the left sidebar
+<br><img width="40%" src="./images/Image_2.png" alt="">
+
+
+
+<br><br><b>Step 2:</b> Click the upload icon (upload to session storage)
+<br><img width="35%" src="./images/Image_3.png" alt="">
+<br><br><b>Step 3:</b> Select student_performance.csv from your computer and click on "Open"
+<br><img width="55%" src="./images/Image_4.png" alt="">
+
+<br><br><b style="color: rgb(43, 177, 132);font-size: 1.5rem;">Loading Our Dataset</b>
+<br>Now, let’s read the CSV file using the <b style="color: blueviolet;">read_csv()</b> function in the Pandas library.
+<br><img width="40%" src="./images/Image_5.png" alt="">
+<br><br>Let’s view the first few rows using the <b style="color: blueviolet;">head()</b> method.
+<br><img width="60%" src="./images/Image_6.png" alt="">
+<br>Let’s turn the DataFrame into visuals and see what insights we can uncover, starting with a simple bar chart.
+<br><br><b style="color: rgb(43, 177, 132);font-size: 1.5rem;">Bar Charts</b>
+<br>Bar charts are perfect for comparing categories. Each bar represents a category, and the height shows the value.
+<br>Let's create a bar chart showing how many students chose each subject as their favorite.
+<br><br><b>Step 1: Prepare the data</b>
+<br>Let’s count how many students like each subject using the <b style="color: blueviolet;">value_counts()</b> method.
+<br><img width="55%" src="./images/Image_7.png" alt="">
+<br><img width="38%" src="./images/Image_8.png" alt="">
+<br>Here, <b>favorite_counts</b> is a Pandas <b>Series</b>.
+<br>In a Series:
+
+       </p>
+       <ul>
+        <li>The left side (like “Math”, “Science”, etc.) is called the <b style="color: blueviolet;">index</b>.</li>
+<li>The right side (the numbers like 12, 10, 8…) are the <b style="color: blueviolet;">values</b>.</li>
+       </ul>
+       <p>
+        You can access these parts separately using two attributes:
+<br><img width="70%" src="./images/Image_9.png" alt="">
+<br><img width="30%" src="./images/Image_10.png" alt="">
+<br>
+<br><b>Step 2: Create the bar chart</b>
+<br>To visualize this data, we’ll use the <b style="color: blueviolet;">bar()</b> function from the <b>pyplot</b> module of the <b>Matplotlib</b> library.
+<br><b style="color: blueviolet;">bar():</b> This function draws rectangular bars to represent each category.
+<br><b style="color: rgb(43, 192, 43);"><u><i>Syntax:</i></u></b>
+<br>plt.bar(x_values, height_values, color=None, width=None, label=None)
+
+       </p>
+
+       <ul>
+         <li><b>x_values:</b> The categories to be displayed on the x-axis (for example, subject names)</li>
+<li><b>height_values:</b> The corresponding numerical values determining the height of each bar (for example, the number of students)</li>
+<li><b>color:</b> (Optional) Sets the color of the bars (for example,'red', 'green', 'orange', 'purple', 'pink', 'gold', 'lightgreen')</li>
+<li><b>width:</b> (Optional) Adjusts the thickness of each bar (default is 0.8)</li>
+<li><b>label:</b> (Optional) Adds a label for the bars, which can be used in a legend</li>
+       </ul>
+
+       <p>
+        Let’s create a bar chart using the <b>bar()</b> function from the <b>pyplot</b> module of the <b>Matplotlib</b> library. We will pass <b>x_values</b> as <b>favorite_counts.index</b> and <b>height_values</b> as <b>favorite_counts.values</b>
+<br><img width="60%" src="./images/Image_11.png" alt="">
+<br><br>To show the graph, we will use the <b style="color: blueviolet;">show()</b> function of the pyplot module of the Matplotlib library.
+<br><img width="60%" src="./images/Image_12.png" alt="">
+<br><br><b style="color: red;"><u><i>Note:</i></u></b> In Colab, you’ll often see your chart even if you don’t use plt.show(), because Colab automatically displays the last figure in each cell. But in other environments, your graph won’t appear unless you call plt.show().
+<br><img width="45%" src="./images/Image_13.png" alt="">
+
+
+
+<br><br><b style="color: rgb(43, 177, 132);font-size: 1.5rem;">Adding Labels and Title to the Chart</b>
+<br>Our bar chart currently shows the data correctly, but a viewer might not immediately understand what the bars represent.
+<br>To make our chart more informative and readable, we can add labels and a title. The pyplot module in matplotlib provides simple functions to do this:
+
+       </p>
+       <table style="width: 90%;text-align: center;font-size: 1.4rem;">
+        <thead>
+                <tr>
+                        <th>Function</th>
+                        <th>Purpose</th>
+                        <th>Syntax</th>
+                </tr>
+                
+        </thead>
+        <tbody>
+                <tr>
+                        <td>xlabel()</td>
+                        <td>Adds a label to the x-axis.</td>
+                        <td>plt.xlabel('x_label_name')</td>
+                </tr>
+                <tr>
+                        <td>ylabel()</td>
+                        <td>Adds a label to the y-axis.</td>
+                        <td>plt.ylabel('y_label_name')</td>
+                </tr>
+                <tr>
+                        <td>title()</td>
+                        <td>Adds a title at the top of the chart.</td>
+                        <td>plt.title('chart_title')</td>
+                </tr>
+        </tbody>
+       </table>
+
+
+       <p>
+        Let’s apply these to our chart.
+<br><img width="50%" src="./images/Image_14.png" alt="">
+<br><img width="45%" src="./images/Image_15.png" alt="">
+<br>
+<br><b style="color: rgb(43, 177, 132);font-size: 1.5rem;">Line Graphs</b>
+<br>Line graphs are excellent for showing trends over time or across ordered categories. Each point represents a value, and the lines connecting them help us see patterns and changes.
+<br>Let's create a line graph showing a student's math test scores over six months to see how their performance improved over time.
+<br><b>Step 1: Prepare the data</b>
+<br>Let's create simple data showing test scores across different months.
+<br><img width="60%" src="./images/Image_16.png" alt="">
+<br>Here, we have two simple lists:
+
+       </p>
+       <ul>
+        <li><b>months:</b> Contains the names of months (our x-axis values)</li>
+<li><b>test_scores:</b> Contains the test scores for each month (our y-axis values)</li>
+       </ul>
+       <p>
+        <b>Step 2: Create the line graph</b>
+<br>To visualize this data, we'll use the <b style="color: blueviolet;">plot()</b> function from the <b>pyplot</b> module of the <b>Matplotlib</b> library.
+<br><b style="color: blueviolet;">plot():</b> This function draws lines connecting data points to show trends.
+<br><b style="color: rgb(43, 192, 43);"><u><i>Syntax:</i></u></b>
+<br>plt.plot(x_values, y_values, marker=None, linestyle=None, color=None, label=None)
+       </p>
+       <ul>
+        <li><b>x_values:</b> The categories or sequence to be displayed on the x-axis (for example, student IDs)</li>
+<li><b>y_values:</b> The corresponding numerical values determining the position of each point (for example, math scores)</li>
+<li><b>marker:</b> (Optional) Adds markers at each data point (for example, 'o' for circles, 's' for squares, '^' for triangles)</li>
+<li><b>linestyle:</b> (Optional) Sets the style of the connecting line (for example, '-' for solid, '--' for dashed, ':' for dotted)</li>
+<li><b>color:</b> (Optional) Sets the color of the line and markers (for example, 'red', 'green', 'purple', 'blue')</li>
+<li><b>label:</b> (Optional) Adds a label for the line, which can be used in a legend</li>
+       </ul>
+
+       <p>
+        Let's create a line graph using the <b style="color: blueviolet;">plot()</b> function from the pyplot module of the Matplotlib library. We will pass <b>x_values</b> as <b>months</b> and <b>y_values</b> as <b>test_scores</b>.
+<br><img width="60%" src="./images/Image_17.png" alt="">
+<br><br>Let’s make our chart more informative and readable by adding labels and title.
+<br><img width="60%" src="./images/Image_18.png" alt="">
+
+
+
+
+<br><br>To show the graph, we will use the <b style="color: blueviolet;">show()</b> function of the <b>pyplot</b> module of the <b>Matplotlib</b> library.
+<br><img width="60%" src="./images/Image_19.png" alt="">
+<br><img width="45%" src="./images/Image_20.png" alt="">
+<br>
+<br><b style="color: rgb(43, 177, 132);font-size: 1.5rem;">Pie Charts</b>
+<br>Pie charts are perfect for showing how a whole is divided into parts. They help us see proportions and percentages at a glance.
+<br>Let's create a pie chart showing the distribution of students' favorite subjects.
+<br><b>Step 1: Prepare the data</b>
+<br>Let's count how many students like each subject using the <b>value_counts()</b> method.
+<br><img width="60%" src="./images/Image_21.png" alt="">
+
+<br>Just like before, favorite_counts is a Pandas Series with:
+
+       </p>
+       <ul>
+        <li><b>index:</b> The subject names (Math, Science, etc.)</li>
+<li><b>values:</b> The number of students who chose each subject</li>
+       </ul>
+
+       <p>
+        <b>Step 2: Create the pie chart</b>
+<br>To visualize this data, we'll use the <b style="color: blueviolet;">pie()</b> function from the <b>pyplot</b> module of the <b>Matplotlib</b> library.
+<br><b style="color: blueviolet;">pie():</b> This function divides a circle into slices to represent proportions of a whole.
+<br><b style="color: rgb(43, 192, 43);"><u><i>Syntax:</i></u></b>
+<br>plt.pie(values, labels=None, autopct=None, colors=None, explode=None, shadow=False)
+
+       </p>
+       <ul>
+        <li><b>values:</b> The numerical data that determines the size of each slice (for example, the count of students)</li>
+<li><b>labels:</b> (Optional) Names for each slice (for example, subject names)</li>
+<li><b>autopct:</b> (Optional) Displays percentages on each slice (for example, '%1.1f%%' shows percentages with 1 decimal place)</li>
+<li><b>colors:</b> (Optional) List of colors for each slice (for example, ['red', 'blue', 'green'])</li>
+<li><b>explode:</b> (Optional) Pulls out specific slices to emphasize them (for example, (0.1, 0, 0, 0) pulls out the first slice)</li>
+<li><b>shadow:</b> (Optional) Adds a shadow effect for a 3D look (for example, True or False)</li>
+       </ul>
+
+       <p>
+        Let’s create a basic pie chart using the <b>pie()</b> function from the <b>pyplot</b> module of the <b>Matplotlib</b> library.
+<br>We will pass:
+
+       </p>
+       <ul>
+         <li>values as <b>favorite_counts.values</b> (these represent the numerical data — the number of students)</li>
+<li>labels as <b>favorite_counts.index</b> (these represent the category names — the subjects)</li>
+       </ul>
+       <p>
+        We will also set a title for the chart using the <b>title()</b> function and display the chart using the <b>show()</b> function from the <b>pyplot</b> module.
+        <br><img width="70%" src="./images/Image_22.png" alt="">
+<br>The <b>autopct='%1.1f%%'</b> parameter automatically calculates and displays the percentage each slice represents, making it easy to see the exact proportions.
+<br><br><b style="color: rgb(43, 177, 132);font-size: 1.5rem;">Adding Colors and Visual Effects</b>
+<br>Let's make our pie chart more visually appealing by adding custom colors and pulling out a slice to emphasize it.
+<br><img width="50%" src="./images/Image_23.png" alt="">
+<br><img width="45%" src="./images/Image_24.png" alt="">
+<br><b>What's happening here:</b>
+
+       </p>
+
+       <ul>
+         <li><b>colors:</b> We define a list of hex color codes (you can also use names like 'red', 'blue')</li>
+<li><b>explode:</b> The tuple (0.1, 0, 0) pulls the first slice out by 0.1 units. Try (0.1, 0.1, 0) to pull out two slices!</li>
+<li><b>shadow=True:</b> Adds a shadow beneath the chart for a 3D effect</li>
+       </ul>
+
+       <p>
+        <b style="color: rgb(43, 177, 132);font-size: 1.5rem;">Scatter Plots</b>
+<br>Scatter plots are excellent for showing relationships between two numerical variables. Each dot represents a single data point, enabling us to identify patterns, trends, or correlations.
+<br>Let's create a scatter plot to see if there's a relationship between study hours and academic performance.
+<br><b>Step 1: Prepare the data</b>
+<br>First, let's calculate each student's average score across all subjects.
+<br><img width="75%" src="./images/Image_25.png" alt="">
+<br>Now we have:
+       </p>
+       <ul>
+        <li><b>study_hours:</b> How many hours each student studies per day (our x-axis)</li>
+<li><b>average_score:</b> Each student's average score across all subjects (our y-axis)</li>
+       </ul>
+       <p>
+        <b>Step 2: Create the scatter plot</b>
+<br>To visualize this data, we'll use the <b style="color: blueviolet;">scatter()</b> function from the <b>pyplot</b> module of the <b>Matplotlib</b> library.
+<br><b style="color: blueviolet;">scatter():</b> This function plots individual points on a graph to show the relationship between two variables.
+<br><b style="color: rgb(43, 192, 43);"><u><i>Syntax:</i></u></b>
+<br>plt.scatter(x_values, y_values, color=None, alpha=None, s=None, c=None, marker=None)
+       </p>
+
+       <ul>
+        <li>x_values: The data to be displayed on the x-axis (for example, study hours)</li>
+<li><b>y_values:</b> The corresponding data for the y-axis (for example, average scores)</li>
+<li><b>color:</b> (Optional) Sets the color of all points (for example, 'red', 'darkblue', 'green')</li>
+<li><b>alpha:</b> (Optional) Controls transparency of points from 0 (invisible) to 1 (solid) (for example, 0.6 for slight transparency)</li>
+<li><b>s:</b> (Optional) Sets the size of the points (for example, 50, 100)</li>
+<li><b>c:</b> (Optional) Can assign different colors to different points based on a list or array</li>
+<li><b>marker:</b> (Optional) Changes the shape of points (for example, 'o' for circles, '^' for triangles, 's' for squares)</li>
+       </ul>
+       <p>
+        Let’s create a basic scatter plot using the <b style="color: blueviolet;">scatter()</b> function from the <b>pyplot</b> module of the <b>Matplotlib</b> library.
+<br>We will pass:
+       </p>
+       <ul>
+        <li>x-values as df['study_hours'] (these represent the number of hours each student studies per day)</li>
+<li>y-values as df['average_score'] (these represent the student’s average performance score)</li>
+<li>color as 'darkblue' (this sets the color of the data points)</li>
+<li>alpha as 0.6 (this controls the transparency of the points — 1 is fully opaque, 0 is fully transparent)</li>
+
+       </ul>
+       <p>
+        We will also add labels to the axes using the xlabel() and ylabel() functions, set a title using the title() function, and display the chart using the show() function from the pyplot module.
+        <br><img width="60%" src="./images/Image_26.png" alt="">
+        <br><img width="45%" src="./images/Image_27.png" alt="">
+       </p>
+       <p>
+        <b style="color: rgb(43, 177, 132);font-size: 1.5rem;">Adding Colors Based on Categories</b>
+<br>Let's make our scatter plot more informative by coloring each point based on the student's grade level. This helps us see if the relationship between study hours and performance differs by grade.
+<br><img width="60%" src="./images/Image_28.png" alt="">
+<br><img width="60%" src="./images/Image_29.png" alt="">
+<br><img width="45%" src="./images/Image_30.png" alt="">
+
+
+<br><b>What's happening here:</b>
+
+       </p>
+       <ul>
+        <li><b>grade_colors:</b> A dictionary that assigns a color to each grade</li>
+<li><b>df['grade'].map(grade_colors):</b> Converts each student's grade into the corresponding color</li>
+<li><b>c=colors:</b> Uses the c parameter to color each point individually</li>
+       </ul>
+       <p>
+        This colored scatter plot makes it easy to see patterns not just in the overall data, but also within each grade level!
+       </p>
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+<script>
+        // Example error message that looks like HTML
+        const errorMessage = "<actual error message>";
+
+        // Correct way: use textContent to avoid HTML parsing
+        document.getElementById("errorBox").textContent = errorMessage;
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
